@@ -309,9 +309,9 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         var tipos = {
-          'Centro de Educación Ambiental': { color: '#2196F3', features: [] },
-          'Centro de Visitantes':          { color: '#FF9800', features: [] },
-          'Oficina Comarcal':              { color: '#9C27B0', features: [] }
+          'Centro de Educación Ambiental': { color: '#2196F3', plural: 'Centros de Educación Ambiental', features: [] },
+          'Centro de Visitantes':          { color: '#FF9800', plural: 'Centros de Visitantes',          features: [] },
+          'Oficina Comarcal':              { color: '#9C27B0', plural: 'Oficinas Comarcales',            features: [] }
         };
 
         (data.features || []).forEach(function (f) {
@@ -331,7 +331,7 @@
             onEachFeature: popupEquipamiento
           });
 
-          overlayLayers[tipo + 's'] = layer;
+          overlayLayers[cfg.plural || tipo] = layer;
         });
       })
       .catch(function (err) {
