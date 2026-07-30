@@ -413,7 +413,7 @@ import json, time, urllib.request, urllib.parse, os
 def geocodificar(query):
     params = urllib.parse.urlencode({'q': query, 'format': 'json', 'limit': 1, 'countrycodes': 'es'})
     url = f'https://nominatim.openstreetmap.org/search?{params}'
-    req = urllib.request.Request(url, headers={'User-Agent': 'mapa-madrid-hidrico/1.0 (mrm.sunsun@gmail.com)'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'mapa-madrid-hidrico/1.0 (github.com/Suntsun)'})
     try:
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read())
