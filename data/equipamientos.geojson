@@ -6,15 +6,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.1660432,
-          40.5961012
+          -4.166133,
+          40.595991
         ]
       },
       "properties": {
         "nombre": "Arboreto Luis Ceballos",
         "tipo": "Centro de Educación Ambiental",
         "municipio": "San Lorenzo de El Escorial",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "Pista forestal del Monte Abantos. 28200 San Lorenzo de El Escorial",
+        "precision": "edificio"
       }
     },
     {
@@ -30,7 +32,9 @@
         "nombre": "Bosque Sur",
         "tipo": "Centro de Educación Ambiental",
         "municipio": "Fuenlabrada",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "C/ de las Comarcas, s/n (junto a la estación de La Serna). 28941 Fuenlabrada",
+        "precision": "zona"
       }
     },
     {
@@ -38,15 +42,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.4863269,
-          40.4214765
+          -3.486326,
+          40.421476
         ]
       },
       "properties": {
         "nombre": "Caserío de Henares",
         "tipo": "Centro de Educación Ambiental",
         "municipio": "San Fernando de Henares",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "Camino de la Vega, s/n. 28830 San Fernando de Henares",
+        "precision": "zona"
       }
     },
     {
@@ -54,15 +60,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.2047875,
-          40.3772895
+          -4.205641,
+          40.377607
         ]
       },
       "properties": {
         "nombre": "El Águila",
         "tipo": "Centro de Educación Ambiental",
         "municipio": "Chapinería",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "C/ Rodetas, 18. 28694 Chapinería",
+        "precision": "calle"
       }
     },
     {
@@ -70,15 +78,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.5310879,
-          40.3536054
+          -3.496718,
+          40.337223
         ]
       },
       "properties": {
         "nombre": "El Campillo",
         "tipo": "Centro de Educación Ambiental",
         "municipio": "Rivas-Vaciamadrid",
-        "aproximado": true
+        "aproximado": false,
+        "direccion": "Ctra. N-III, salida km 19. 28529 Rivas-Vaciamadrid",
+        "precision": "zona"
       }
     },
     {
@@ -86,15 +96,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.5040443,
-          41.1205097
+          -3.526275,
+          41.060212
         ]
       },
       "properties": {
         "nombre": "Hayedo de Montejo",
         "tipo": "Centro de Educación Ambiental",
         "municipio": "Montejo de la Sierra",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "C/ Real, 64. 28190 Montejo de la Sierra",
+        "precision": "edificio"
       }
     },
     {
@@ -102,15 +114,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.7838179,
-          40.3116803
+          -3.795618,
+          40.321982
         ]
       },
       "properties": {
         "nombre": "Polvoranca",
         "tipo": "Centro de Educación Ambiental",
         "municipio": "Leganés",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "Parque de Polvoranca. Leganés",
+        "precision": "zona"
       }
     },
     {
@@ -118,15 +132,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.8861306,
-          40.8869285
+          -3.886159,
+          40.886922
         ]
       },
       "properties": {
-        "nombre": "Valle del Lozoya / Puente del Perdón",
-        "tipo": "Centro de Educación Ambiental",
+        "nombre": "Puente del Perdón",
+        "tipo": "Centro de Visitantes",
         "municipio": "Rascafría",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "Junto al Puente del Perdón. 28740 Rascafría",
+        "precision": "edificio"
       }
     },
     {
@@ -134,31 +150,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.8649327,
-          40.7267591
-        ]
-      },
-      "properties": {
-        "nombre": "Manzanares",
-        "tipo": "Centro de Educación Ambiental",
-        "municipio": "Manzanares el Real",
-        "aproximado": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -3.8733564,
-          40.7651199
+          -3.884932,
+          40.725969
         ]
       },
       "properties": {
         "nombre": "La Pedriza",
         "tipo": "Centro de Visitantes",
         "municipio": "Manzanares el Real",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "Camino de la Pedriza, s/n. 28410 Manzanares el Real",
+        "precision": "edificio"
       }
     },
     {
@@ -166,15 +168,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.0661385,
-          40.7439844
+          -4.070665,
+          40.757467
         ]
       },
       "properties": {
         "nombre": "Valle de la Fuenfría",
         "tipo": "Centro de Visitantes",
         "municipio": "Cercedilla",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "Ctra. de las Dehesas, km 2. 28470 Cercedilla",
+        "precision": "edificio"
       }
     },
     {
@@ -182,15 +186,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.8882329,
-          40.8886403
+          -3.886732,
+          40.88713
         ]
       },
       "properties": {
         "nombre": "Valle del Paular",
         "tipo": "Centro de Visitantes",
         "municipio": "Rascafría",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "Ctra. M-604, km 27,6. 28740 Rascafría",
+        "precision": "edificio"
       }
     },
     {
@@ -206,7 +212,9 @@
         "nombre": "Peñalara / Puerto de Cotos",
         "tipo": "Centro de Visitantes",
         "municipio": "Rascafría/Cotos",
-        "aproximado": false
+        "aproximado": false,
+        "direccion": "Ctra. M-604, km 42. Puerto de Cotos, 28740 Rascafría",
+        "precision": "zona"
       }
     },
     {
@@ -214,15 +222,113 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.363981,
-          40.481954
+          -3.8544591,
+          40.9141043
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina Comarcal Oteruelo del Valle",
+        "tipo": "Oficina Comarcal",
+        "municipio": "Oteruelo del Valle (Rascafría)",
+        "comarcas": "Comarca 1",
+        "aproximado": true,
+        "direccion": "C/ Pradera, 2. 28740 Oteruelo del Valle (Rascafría)",
+        "precision": "municipio"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.799252,
+          40.955199
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina Comarcal Lozoya",
+        "tipo": "Oficina Comarcal",
+        "municipio": "Lozoya",
+        "comarcas": "Comarca 2",
+        "aproximado": false,
+        "direccion": "C/ Tercera, 8. Urb. Las Cuestas (Casa Forestal). 28742 Lozoya",
+        "precision": "calle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.6350501,
+          40.9953477
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina Comarcal Buitrago del Lozoya",
+        "tipo": "Oficina Comarcal",
+        "municipio": "Buitrago del Lozoya",
+        "comarcas": "Comarcas 3 y 4",
+        "aproximado": true,
+        "direccion": "Ctra. Buitrago a Manjirón, km 1,5 (Casa Forestal). 28730 Buitrago del Lozoya",
+        "precision": "municipio"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.611982,
+          40.856916
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina Comarcal La Cabrera",
+        "tipo": "Oficina Comarcal",
+        "municipio": "La Cabrera",
+        "comarcas": "Comarca 5",
+        "aproximado": false,
+        "direccion": "C/ Redueña, s/n. 28751 La Cabrera",
+        "precision": "calle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.377167,
+          40.474785
         ]
       },
       "properties": {
         "nombre": "Oficina Comarcal Alcalá de Henares",
         "tipo": "Oficina Comarcal",
         "municipio": "Alcalá de Henares",
-        "aproximado": false
+        "comarcas": "Comarca 6",
+        "aproximado": false,
+        "direccion": "Avda. Reyes Católicos, s/n (Vivero). 28803 Alcalá de Henares",
+        "precision": "calle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.266705,
+          40.169363
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina Comarcal Villarejo de Salvanés",
+        "tipo": "Oficina Comarcal",
+        "municipio": "Villarejo de Salvanés",
+        "comarcas": "Comarca 7",
+        "aproximado": false,
+        "direccion": "C/ Acacias, 20. 28590 Villarejo de Salvanés",
+        "precision": "calle"
       }
     },
     {
@@ -238,7 +344,10 @@
         "nombre": "Oficina Comarcal Aranjuez",
         "tipo": "Oficina Comarcal",
         "municipio": "Aranjuez",
-        "aproximado": false
+        "comarcas": "Comarca 8",
+        "aproximado": true,
+        "direccion": "Dirección no localizada en la web oficial",
+        "precision": "municipio"
       }
     },
     {
@@ -246,15 +355,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.4381627,
-          40.3007913
+          -3.889614,
+          40.359948
         ]
       },
       "properties": {
-        "nombre": "Oficina Comarcal Arganda del Rey",
+        "nombre": "Oficina Comarcal Villaviciosa de Odón",
         "tipo": "Oficina Comarcal",
-        "municipio": "Arganda del Rey",
-        "aproximado": false
+        "municipio": "Villaviciosa de Odón",
+        "comarcas": "Comarcas 9 y 16",
+        "aproximado": false,
+        "direccion": "Avda. Viveros, s/n. 28670 Villaviciosa de Odón",
+        "precision": "calle"
       }
     },
     {
@@ -262,79 +374,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.7169615,
-          40.471881
-        ]
-      },
-      "properties": {
-        "nombre": "Oficina Comarcal Buitrago de Lozoya",
-        "tipo": "Oficina Comarcal",
-        "municipio": "Buitrago de Lozoya",
-        "aproximado": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -3.7492128,
-          40.6620605
-        ]
-      },
-      "properties": {
-        "nombre": "Oficina Comarcal Colmenar Viejo",
-        "tipo": "Oficina Comarcal",
-        "municipio": "Colmenar Viejo",
-        "aproximado": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.1281427,
-          40.5836411
-        ]
-      },
-      "properties": {
-        "nombre": "Oficina Comarcal El Escorial",
-        "tipo": "Oficina Comarcal",
-        "municipio": "El Escorial",
-        "aproximado": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.014299,
-          40.2877169
-        ]
-      },
-      "properties": {
-        "nombre": "Oficina Comarcal Navalcarnero",
-        "tipo": "Oficina Comarcal",
-        "municipio": "Navalcarnero",
-        "aproximado": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.3986503,
-          40.3625
+          -4.398913,
+          40.363918
         ]
       },
       "properties": {
         "nombre": "Oficina Comarcal San Martín de Valdeiglesias",
         "tipo": "Oficina Comarcal",
         "municipio": "San Martín de Valdeiglesias",
-        "aproximado": false
+        "comarcas": "Comarca 10",
+        "aproximado": false,
+        "direccion": "C/ Lorenzo Santillán, 2. 28680 San Martín de Valdeiglesias",
+        "precision": "calle"
       }
     },
     {
@@ -342,15 +393,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.538293,
-          40.8277149
+          -4.2380999,
+          40.5009201
         ]
       },
       "properties": {
-        "nombre": "Oficina Comarcal Torrelaguna",
+        "nombre": "Oficina Comarcal Robledo de Chavela",
         "tipo": "Oficina Comarcal",
-        "municipio": "Torrelaguna",
-        "aproximado": false
+        "municipio": "Robledo de Chavela",
+        "comarcas": "Comarca 11",
+        "aproximado": true,
+        "direccion": "La web oficial la sitúa en C/ Saramago, 25. 28214 Fresnedillas de la Oliva",
+        "precision": "municipio"
       }
     },
     {
@@ -358,15 +412,112 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.2738764,
-          40.1683582
+          -4.1471642,
+          40.5926673
         ]
       },
       "properties": {
-        "nombre": "Oficina Comarcal Villarejo de Salvanés",
+        "nombre": "Oficina Comarcal San Lorenzo de El Escorial",
         "tipo": "Oficina Comarcal",
-        "municipio": "Villarejo de Salvanés",
-        "aproximado": false
+        "municipio": "San Lorenzo de El Escorial",
+        "comarcas": "Comarca 12",
+        "aproximado": true,
+        "direccion": "C/ Fuente la Teja, 18 (Casa Forestal). 28200 San Lorenzo de El Escorial",
+        "precision": "municipio"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.068199,
+          40.769162
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina Comarcal Cercedilla",
+        "tipo": "Oficina Comarcal",
+        "municipio": "Cercedilla",
+        "comarcas": "Comarca 13",
+        "aproximado": false,
+        "direccion": "Ctra. de las Dehesas, s/n (Casa Forestal). 28470 Cercedilla",
+        "precision": "calle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.7868456,
+          40.7533621
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina Comarcal Soto del Real",
+        "tipo": "Oficina Comarcal",
+        "municipio": "Soto del Real",
+        "comarcas": "Comarca 14",
+        "aproximado": true,
+        "direccion": "Ctra. Manzanares a Soto del Real. 28791 Soto del Real",
+        "precision": "municipio"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.779573,
+          40.659926
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina Comarcal Colmenar Viejo",
+        "tipo": "Oficina Comarcal",
+        "municipio": "Colmenar Viejo",
+        "comarcas": "Comarca 15",
+        "aproximado": false,
+        "direccion": "C/ Gustavo Adolfo Bécquer, s/n. 28770 Colmenar Viejo",
+        "precision": "calle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.8042,
+          40.421968
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina Comarcal Pozuelo de Alarcón",
+        "tipo": "Oficina Comarcal",
+        "municipio": "Pozuelo de Alarcón",
+        "comarcas": "Comarca 17",
+        "aproximado": false,
+        "direccion": "Paseo del Río, 1. 28223 Pozuelo de Alarcón",
+        "precision": "calle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.659975,
+          40.944294
+        ]
+      },
+      "properties": {
+        "nombre": "Valle del Lozoya",
+        "tipo": "Centro de Educación Ambiental",
+        "municipio": "Garganta de los Montes",
+        "aproximado": false,
+        "direccion": "Ctra. M-604, km 3,3 (El Cuadrón). 28749 Garganta de los Montes",
+        "precision": "zona"
       }
     }
   ]

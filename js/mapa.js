@@ -108,7 +108,8 @@
     layer.bindPopup(
       '<strong>' + (p.nombre || '(sin nombre)') + '</strong>' +
       '<div class="popup-tipo">' + (p.tipo || '') + '</div>' +
-      '<div class="popup-detalle">' + (p.municipio || '') + '</div>' +
+      (p.comarcas ? '<div class="popup-detalle">' + p.comarcas + '</div>' : '') +
+      '<div class="popup-detalle">' + (p.direccion || p.municipio || '') + '</div>' +
       aprox
     );
   }
@@ -197,6 +198,33 @@
     })
   );
 
+  // Otros ENP de la CAM (IDEM_MA_ENP, filtrado) — popup con figura y norma de declaración
+  promesas.push(
+    cargarGeoJSON('data/otros_enp.geojson', {
+      style: P.otrosEnp(),
+      onEachFeature: function (feature, layer) {
+        var p = feature.properties || {};
+        layer.bindPopup(
+          '<strong>' + (p.nombre || '') + '</strong>' +
+          '<div class="popup-tipo">' + (p.figura || '') + '</div>' +
+          '<div class="popup-detalle">' + (p.norma || '') + '</div>'
+        );
+      }
+    }).then(function (layer) {
+      if (layer) overlayLayers['Otros ENP de la CAM'] = layer;
+    })
+  );
+
+  // Reservas de la Biosfera (IDEM_MA_RESERVA_BIOS)
+  promesas.push(
+    cargarGeoJSON('data/reservas_biosfera.geojson', {
+      style: P.reservaBiosfera(),
+      onEachFeature: popupNombre(['nombre'])
+    }).then(function (layer) {
+      if (layer) overlayLayers['Reservas de la Biosfera'] = layer;
+    })
+  );
+
   // ZEPA (puntitos)
   promesas.push(
     cargarGeoJSON('data/zepa.geojson', {
@@ -267,6 +295,23 @@
   );
 
   /* --- ADMINISTRATIVO --- */
+
+  // Zonas de Alto Riesgo de incendio forestal (INFOMA, Decreto 59/2017, Anexo 1, punto 3)
+  promesas.push(
+    cargarGeoJSON('data/zar.geojson', {
+      style: P.zonaAltoRiesgo(),
+      onEachFeature: function (feature, layer) {
+        var p = feature.properties || {};
+        layer.bindPopup(
+          '<strong>' + (p.nombre || '') + '</strong>' +
+          '<div class="popup-tipo">Zona de Alto Riesgo de incendio forestal</div>' +
+          '<div class="popup-detalle">INFOMA (Decreto 59/2017), Anexo 1, punto 3</div>'
+        );
+      }
+    }).then(function (layer) {
+      if (layer) overlayLayers['Zonas de Alto Riesgo (ZAR)'] = layer;
+    })
+  );
 
   // Comarcas Forestales (línea negra gruesa)
   // DS_COMARCA contiene el número de comarca (e.g. "7"); DS_NOMBRE contiene el nombre completo.
@@ -351,11 +396,14 @@
       'ZEPA',
       'Parque Nacional Guadarrama',
       'Parques Regionales',
+      'Otros ENP de la CAM',
+      'Reservas de la Biosfera',
       'Comarcas Forestales',
+      'Zonas de Alto Riesgo (ZAR)',
       'Límites Municipales',
-      'Centro de Educación Ambientals',
-      'Centro de Visitantess',
-      'Oficina Comarcals'
+      'Centros de Educación Ambiental',
+      'Centros de Visitantes',
+      'Oficinas Comarcales'
     ];
     var overlaysOrdenado = {};
     ORDEN_OVERLAYS.forEach(function (k) {

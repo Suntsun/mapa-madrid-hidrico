@@ -432,7 +432,6 @@ equipamientos = [
     ('Hayedo de Montejo', 'Hayedo de Montejo de la Sierra, Madrid', 'Centro de Educación Ambiental', 'Montejo de la Sierra', 'Montejo de la Sierra, Madrid, España'),
     ('Polvoranca', 'Parque Polvoranca, Leganés, Madrid', 'Centro de Educación Ambiental', 'Leganés', 'Leganés, Madrid, España'),
     ('Valle del Lozoya / Puente del Perdón', 'Puente del Perdón, Rascafría, Madrid', 'Centro de Educación Ambiental', 'Rascafría', 'Rascafría, Madrid, España'),
-    ('Manzanares (CEA)', 'Centro de Educación Ambiental Manzanares, Manzanares el Real, Madrid', 'Centro de Educación Ambiental', 'Manzanares el Real', 'Manzanares el Real, Madrid, España'),
     ('La Pedriza', 'La Pedriza, Manzanares el Real, Madrid', 'Centro de Visitantes', 'Manzanares el Real', 'Manzanares el Real, Madrid, España'),
     ('Valle de la Fuenfría', 'Valle de la Fuenfría, Cercedilla, Madrid', 'Centro de Visitantes', 'Cercedilla', 'Cercedilla, Madrid, España'),
     ('Valle del Paular', 'Monasterio de El Paular, Rascafría, Madrid', 'Centro de Visitantes', 'Rascafría', 'Rascafría, Madrid, España'),

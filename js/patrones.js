@@ -89,6 +89,37 @@
       };
     },
 
+    /** Zonas de Alto Riesgo (INFOMA): rojo con trama tenue */
+    zonaAltoRiesgo: function () {
+      return {
+        color: '#B71C1C',
+        weight: 1.2,
+        fillColor: '#E53935',
+        fillOpacity: 0.25
+      };
+    },
+
+    /** Otros ENP de la CAM: morado con contorno marcado */
+    otrosEnp: function () {
+      return {
+        color: '#4A148C',
+        weight: 2,
+        fillColor: '#8E24AA',
+        fillOpacity: 0.45
+      };
+    },
+
+    /** Reservas de la Biosfera: contorno discontinuo marrón, relleno muy tenue */
+    reservaBiosfera: function () {
+      return {
+        color: '#6D4C41',
+        weight: 2.5,
+        dashArray: '10, 6',
+        fillColor: '#A1887F',
+        fillOpacity: 0.12
+      };
+    },
+
     /** Embalses: azul sólido */
     embalse: function () {
       return {
