@@ -132,24 +132,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.886159,
-          40.886922
-        ]
-      },
-      "properties": {
-        "nombre": "Puente del Perdón",
-        "tipo": "Centro de Visitantes",
-        "municipio": "Rascafría",
-        "aproximado": false,
-        "direccion": "Junto al Puente del Perdón. 28740 Rascafría",
-        "precision": "edificio"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -3.884932,
           40.725969
         ]
@@ -195,7 +177,7 @@
         "tipo": "Centro de Visitantes",
         "municipio": "Rascafría",
         "aproximado": false,
-        "direccion": "Ctra. M-604, km 27,6. 28740 Rascafría",
+        "direccion": "Ctra. M-604, km 27,6 (junto al Puente del Perdón). 28740 Rascafría",
         "precision": "edificio"
       }
     },
@@ -336,18 +318,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.6040097,
-          40.0322289
+          -3.57086,
+          40.2126409
         ]
       },
       "properties": {
-        "nombre": "Oficina Comarcal Aranjuez",
+        "nombre": "Oficina Comarcal San Martín de la Vega",
         "tipo": "Oficina Comarcal",
-        "municipio": "Aranjuez",
+        "municipio": "San Martín de la Vega",
         "comarcas": "Comarca 8",
-        "aproximado": true,
-        "direccion": "Dirección no localizada en la web oficial",
-        "precision": "municipio"
+        "aproximado": false,
+        "direccion": "Avda. Comunidad de Madrid, 91. 28330 San Martín de la Vega",
+        "precision": "calle"
       }
     },
     {
@@ -393,18 +375,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.2380999,
-          40.5009201
+          -4.165829,
+          40.488033
         ]
       },
       "properties": {
-        "nombre": "Oficina Comarcal Robledo de Chavela",
+        "nombre": "Oficina Comarcal Fresnedillas de la Oliva",
         "tipo": "Oficina Comarcal",
-        "municipio": "Robledo de Chavela",
+        "municipio": "Fresnedillas de la Oliva",
         "comarcas": "Comarca 11",
-        "aproximado": true,
-        "direccion": "La web oficial la sitúa en C/ Saramago, 25. 28214 Fresnedillas de la Oliva",
-        "precision": "municipio"
+        "aproximado": false,
+        "direccion": "C/ Saramago, 25. 28214 Fresnedillas de la Oliva",
+        "precision": "calle"
       }
     },
     {
@@ -518,6 +500,24 @@
         "aproximado": false,
         "direccion": "Ctra. M-604, km 3,3 (El Cuadrón). 28749 Garganta de los Montes",
         "precision": "zona"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.9216616,
+          40.2695499
+        ]
+      },
+      "properties": {
+        "nombre": "Guadarrama, Río de Arena",
+        "tipo": "Centro de Educación Ambiental",
+        "municipio": "Arroyomolinos",
+        "direccion": "Antiguas Escuelas, Ctra. de Madrid, 2. Arroyomolinos",
+        "precision": "calle",
+        "aproximado": false
       }
     }
   ]

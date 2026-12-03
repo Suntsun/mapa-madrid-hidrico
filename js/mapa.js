@@ -207,7 +207,8 @@
         layer.bindPopup(
           '<strong>' + (p.nombre || '') + '</strong>' +
           '<div class="popup-tipo">' + (p.figura || '') + '</div>' +
-          '<div class="popup-detalle">' + (p.norma || '') + '</div>'
+          '<div class="popup-detalle">' + (p.norma || '') + '</div>' +
+          (p.aproximado ? '<div class="popup-aprox">* Límite aproximado, calcado del plano del BOCM</div>' : '')
         );
       }
     }).then(function (layer) {
