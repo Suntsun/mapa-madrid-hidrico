@@ -44,13 +44,13 @@
   );
   baseLayers['OpenStreetMap'] = osm;
 
-  // CartoDB Positron teñido — ocre claro
+  // Esri World Light Gray teñido — ocre claro (CARTO pasó a exigir API key)
   const cartoOcre = L.tileLayer(
-    'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+    'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
     {
-      subdomains: 'abcd',
+      maxNativeZoom: 16,
       maxZoom: 19,
-      attribution: '&copy; OpenStreetMap, &copy; CARTO',
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
       className: 'base-ocre'
     }
   );
