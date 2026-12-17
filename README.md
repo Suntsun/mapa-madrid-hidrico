@@ -1,13 +1,12 @@
 # Mapa Hídrico y Medioambiental — Comunidad de Madrid
 
-Mapa web interactivo construido con **Leaflet 1.9.4** (vendorizado en `vendor/leaflet/`) y datos estáticos GeoJSON. Muestra 18 capas temáticas activables de la Comunidad de Madrid: recursos hídricos, espacios naturales protegidos, vías pecuarias, división administrativa y equipamientos ambientales.
+**[▶ Ver el mapa](https://suntsun.github.io/mapa-madrid-hidrico/)**
 
+Mapa web interactivo construido con **Leaflet 1.9.4** (vendorizado en `vendor/leaflet/`) y datos estáticos GeoJSON. Muestra 18 capas temáticas activables de la Comunidad de Madrid: recursos hídricos, espacios naturales protegidos, vías pecuarias, división administrativa y equipamientos ambientales. Al abrirlo se ven encendidos los ríos y los embalses; el resto de capas se activan desde el control de capas (arriba a la derecha).
 
- link — https://suntsun.github.io/mapa-madrid-hidrico/ 
+**Para quién es:** senderistas, ganaderos y pastores, educación ambiental, estudiantes de montes y forestales, agentes forestales y curiosos del territorio.
 
-  link — https://suntsun.github.io/mapa-madrid-hidrico/ 
-
-   link — https://suntsun.github.io/mapa-madrid-hidrico/ 
+![Captura del mapa: ríos, embalses, ZEC/LIC y las cuatro cañadas reales de la Comunidad de Madrid](docs/captura.png)
 
 ---
 
@@ -151,3 +150,14 @@ Cada carpeta explica qué muestra una capa y de dónde salen sus datos. Pulsa so
   - `python3 scripts/vias_pecuarias.py`: vías pecuarias y cañadas reales. Necesita `shapely` y `pyproj`.
 
 </details>
+
+## Contribuir
+
+¿Echas en falta una capa o has visto un error en el mapa? Abre una incidencia desde [Issues](https://github.com/Suntsun/mapa-madrid-hidrico/issues/new/choose) y elige el formulario que corresponda:
+
+- **Proponer una capa nueva:** indica qué capa quieres, en qué zona y, si la conoces, la fuente oficial de los datos.
+- **Avisar de un error:** cuéntanos qué capa falla, dónde (municipio o zona) y qué esperabas ver.
+
+## Licencia
+
+El código se publica bajo licencia [MIT](LICENSE). Los datos conservan la licencia de cada fuente: IDEM de la Comunidad de Madrid (CC BY 4.0), OpenStreetMap (ODbL), MITECO (según su aviso legal) e IGN. Los ficheros de `data/` no están cubiertos por la licencia MIT. Los derivados de OpenStreetMap (ríos, arroyos, algunos tramos de vías pecuarias y el tramo urbano de la Cañada Real Galiana) se distribuyen bajo ODbL: © colaboradores de OpenStreetMap. Consulta cada capa más arriba para ver su fuente concreta.

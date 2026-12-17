@@ -506,41 +506,53 @@
       if (!(k in overlaysOrdenado)) overlaysOrdenado[k] = overlayLayers[k];
     });
 
-    L.control.layers(baseLayers, overlaysOrdenado, {
+    // Capas encendidas al abrir (antes de crear el control para que salgan marcadas)
+    ['Ríos', 'Embalses'].forEach(function (k) {
+      if (overlaysOrdenado[k]) overlaysOrdenado[k].addTo(map);
+    });
+
+    var controlCapas = L.control.layers(baseLayers, overlaysOrdenado, {
       collapsed: true,
       position: 'topright'
     }).addTo(map);
+
+    // La rueda y los clics dentro del control de capas no deben llegar al mapa
+    var contCapas = controlCapas.getContainer();
+    L.DomEvent.disableClickPropagation(contCapas);
+    L.DomEvent.disableScrollPropagation(contCapas);
 
     console.log('[mapa] Capas cargadas:', Object.keys(overlaysOrdenado));
   });
 
   /* ── 10. LEYENDA INTERACTIVA (plegar) ──────────────── */
-  document.addEventListener('DOMContentLoaded', function () {
+  // Un único registro: el script va al final del body, pero se protege
+  // con un indicador para que nunca se enlace el clic dos veces.
+  function iniciarLeyenda() {
+    var cont = document.getElementById('leyenda');
     var btn = document.getElementById('btn-leyenda-toggle');
     var body = document.getElementById('leyenda-body');
-    if (btn && body) {
-      btn.addEventListener('click', function () {
-        body.classList.toggle('hidden');
-        btn.textContent = body.classList.contains('hidden') ? '+' : '−';
-      });
-    }
-  });
+    if (!cont || !btn || !body || cont.dataset.iniciada) return;
+    cont.dataset.iniciada = '1';
 
-  // Si el DOM ya cargó (script al final del body), ejecutar ahora
-  if (document.readyState !== 'loading') {
-    var btn = document.getElementById('btn-leyenda-toggle');
-    var body = document.getElementById('leyenda-body');
-    if (btn && body) {
-      // En móvil la leyenda arranca plegada
-      if (window.matchMedia('(max-width: 600px)').matches) {
-        body.classList.add('hidden');
-        btn.textContent = '+';
-      }
-      btn.addEventListener('click', function () {
-        body.classList.toggle('hidden');
-        btn.textContent = body.classList.contains('hidden') ? '+' : '−';
-      });
+    // La rueda y los clics dentro de la leyenda no deben llegar al mapa
+    L.DomEvent.disableClickPropagation(cont);
+    L.DomEvent.disableScrollPropagation(cont);
+
+    // En móvil la leyenda arranca plegada
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      body.classList.add('hidden');
+      btn.textContent = '+';
     }
+    btn.addEventListener('click', function () {
+      body.classList.toggle('hidden');
+      btn.textContent = body.classList.contains('hidden') ? '+' : '−';
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarLeyenda);
+  } else {
+    iniciarLeyenda();
   }
 
 })();

@@ -60,10 +60,51 @@ html, body {
   padding: 0 2px;
 }
 
+/* Reparto de altura (sin solapes a ninguna altura de ventana):
+   - Control de capas (arriba): su lista mide como mucho 50% - 60px.
+   - Leyenda (abajo): su cuerpo mide como mucho 50% - 110px.
+   Con el margen superior (10px), el relleno y la cabecera de la leyenda,
+   queda siempre un hueco libre de unos 50px entre ambos. */
 #leyenda-body {
   padding: 8px 10px 10px;
   overflow-y: auto;
-  max-height: 70vh;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  max-height: calc(50vh - 110px);
+  max-height: calc(50dvh - 110px);
+}
+
+.leaflet-control-layers-list {
+  max-height: calc(50vh - 60px);
+  max-height: calc(50dvh - 60px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Barra de desplazamiento siempre visible y usable */
+#leyenda-body,
+.leaflet-control-layers-list,
+.leaflet-popup-content {
+  scrollbar-width: thin;
+  scrollbar-color: #78909c #eceff1;
+}
+#leyenda-body::-webkit-scrollbar,
+.leaflet-control-layers-list::-webkit-scrollbar,
+.leaflet-popup-content::-webkit-scrollbar {
+  width: 8px;
+}
+#leyenda-body::-webkit-scrollbar-thumb,
+.leaflet-control-layers-list::-webkit-scrollbar-thumb,
+.leaflet-popup-content::-webkit-scrollbar-thumb {
+  background: #78909c;
+  border-radius: 4px;
+}
+#leyenda-body::-webkit-scrollbar-track,
+.leaflet-control-layers-list::-webkit-scrollbar-track,
+.leaflet-popup-content::-webkit-scrollbar-track {
+  background: #eceff1;
 }
 
 #leyenda-body.hidden {
@@ -188,6 +229,10 @@ html, body {
   font-size: 13px;
   line-height: 1.5;
   max-width: 260px;
+  max-height: 40vh;
+  max-height: 40dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .leaflet-popup-content strong {
@@ -232,8 +277,10 @@ html, body {
     min-width: 0;
   }
 
+  /* La leyenda sube 30px más (bottom: 60px): se compensa para no solapar */
   #leyenda-body {
-    max-height: 45vh;
+    max-height: calc(50vh - 140px);
+    max-height: calc(50dvh - 140px);
   }
 }
 

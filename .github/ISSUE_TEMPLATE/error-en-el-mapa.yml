@@ -1,0 +1,32 @@
+name: Avisar de un error en el mapa
+description: Un dato incorrecto, un tramo que falta o algo que no funciona.
+title: "[Error] "
+labels: ["error"]
+body:
+  - type: input
+    id: capa
+    attributes:
+      label: ¿Qué capa tiene el error?
+      placeholder: "Por ejemplo: Vías Pecuarias"
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: ¿Qué error has visto?
+      description: Qué se ve y qué esperabas ver. Si es un fallo de la página, indica también el navegador o el móvil.
+    validations:
+      required: true
+  - type: input
+    id: zona
+    attributes:
+      label: ¿Dónde? (municipio o zona)
+      placeholder: "Por ejemplo: Colmenar Viejo, cerca del embalse de Santillana"
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente oficial que lo confirma, si la conoces
+    validations:
+      required: false

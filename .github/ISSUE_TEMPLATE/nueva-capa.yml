@@ -1,0 +1,27 @@
+name: Proponer una capa nueva
+description: Sugiere una capa de datos que te gustaría ver en el mapa.
+title: "[Capa nueva] "
+labels: ["capa-nueva"]
+body:
+  - type: textarea
+    id: capa
+    attributes:
+      label: ¿Qué capa te gustaría ver?
+      description: Cuéntalo con tus palabras y para qué te serviría.
+      placeholder: "Por ejemplo: fuentes y abrevaderos, para planificar rutas con ganado."
+    validations:
+      required: true
+  - type: input
+    id: zona
+    attributes:
+      label: ¿En qué zona? (municipio o comarca)
+      placeholder: "Toda la Comunidad, o por ejemplo Sierra Norte"
+    validations:
+      required: false
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente oficial, si la conoces
+      description: Enlace a la web o al servicio donde están los datos y su licencia.
+    validations:
+      required: false
