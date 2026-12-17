@@ -60,10 +60,7 @@ html, body {
   padding: 0 2px;
 }
 
-/* Reparto de altura (sin solapes a ninguna altura de ventana):
-   - Control de capas (arriba): su lista mide como mucho 40% - 60px.
-   - Leyenda (abajo, a 10px del borde): su cuerpo mide como mucho 60% - 90px.
-   Con márgenes, relleno y cabecera queda un hueco libre de unos 50px. */
+/* Paneles con scroll (alturas finales en los bloques de escritorio y móvil, al final) */
 #leyenda-body {
   padding: 8px 10px 10px;
   overflow-y: auto;
@@ -272,7 +269,7 @@ html, body {
   #leyenda {
     bottom: 10px;
     right: 5px;
-    left: 40px; /* deja libre el botón «i» de fuentes */
+    left: 48px; /* deja libre el botón «i» de fuentes */
     max-width: none;
     min-width: 0;
   }
@@ -331,4 +328,69 @@ html, body {
 @media (max-width: 600px) {
   .leaflet-control-attribution.fuentes { max-width: calc(100vw - 20px); }
   body.fuentes-abiertas #leyenda { display: none; }
+}
+
+/* ── Escritorio: leyenda a la izquierda, bajo el zoom, entera ─────────
+   La lista de capas queda a la derecha: no se tocan nunca, aunque estén
+   las dos abiertas. Dos columnas para que quepa sin barra; en pantallas
+   altas, una. Si aun así no cabe (ventanas muy bajas), hace scroll. */
+@media (min-width: 601px) {
+  #leyenda {
+    top: 84px;          /* debajo de los botones de zoom */
+    bottom: auto;
+    left: 10px;
+    right: auto;
+    max-width: none;
+    width: 470px;
+  }
+  #leyenda-body {
+    column-count: 2;
+    column-gap: 18px;
+    max-height: calc(100vh - 170px);   /* deja libre el botón «i» de abajo */
+    max-height: calc(100dvh - 170px);
+  }
+  .leyenda-item { break-inside: avoid; }
+  .leyenda-seccion { break-after: avoid; break-inside: avoid; }
+  #leyenda-body > .leyenda-seccion:first-child { margin-top: 0; }
+  .leaflet-control-layers-list {
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+  }
+}
+@media (min-width: 601px) and (min-height: 1000px) {
+  #leyenda { width: 250px; }
+  #leyenda-body { column-count: 1; }
+}
+
+
+/* ── Móvil: paneles grandes y legibles ──────────────────
+   Leyenda abajo y lista de capas arriba pueden usar casi toda la pantalla:
+   al abrir una se cierra la otra (js/mapa.js), así que nunca se pisan. */
+@media (max-width: 600px) {
+  #leyenda-header { font-size: 18px; padding: 8px 8px 8px 14px; min-height: 52px; }
+  #btn-leyenda-toggle { font-size: 32px; width: 44px; height: 40px; line-height: 36px; padding: 0; }
+  #leyenda-body {
+    max-height: calc(100vh - 200px);   /* no tapa los botones de zoom */
+    max-height: calc(100dvh - 200px);
+  }
+  .leyenda-seccion { font-size: 12px; }
+  .leyenda-item { font-size: 15px; margin: 7px 0; }
+  .leyenda-item .sym-linea { width: 32px; }
+  .leyenda-item .sym-poligono { width: 24px; height: 17px; }
+
+  .leaflet-control-layers-toggle,
+  .leaflet-touch .leaflet-control-layers-toggle { width: 58px; height: 58px; background-size: 36px 36px; }
+  .leaflet-touch .leaflet-bar a,
+  .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 24px; }
+  .fuentes-btn { width: 32px; height: 32px; font-size: 18px; line-height: 32px; }
+  .leaflet-control-attribution.fuentes { border-radius: 16px; }
+  .leaflet-control-layers-list {
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    max-width: calc(100vw - 30px);
+  }
+  .leaflet-control-layers label { font-size: 16px; padding: 7px 4px; }
+  .leaflet-control-layers input[type="checkbox"],
+  .leaflet-control-layers input[type="radio"] { width: 20px; height: 20px; vertical-align: middle; margin-right: 6px; }
+  .leaflet-control-layers-expanded { padding: 8px 12px 8px 8px; }
 }

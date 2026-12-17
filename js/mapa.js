@@ -541,6 +541,20 @@
     L.DomEvent.disableClickPropagation(contCapas);
     L.DomEvent.disableScrollPropagation(contCapas);
 
+    // Móvil: la lista de capas y la leyenda no caben abiertas a la vez.
+    // Al abrir una se cierra la otra.
+    var esMovil = window.matchMedia('(max-width: 600px)');
+    var cuerpoLeyenda = document.getElementById('leyenda-body');
+    var btnLeyenda = document.getElementById('btn-leyenda-toggle');
+    new MutationObserver(function () {
+      if (esMovil.matches && contCapas.classList.contains('leaflet-control-layers-expanded') &&
+          cuerpoLeyenda && !cuerpoLeyenda.classList.contains('hidden')) {
+        cuerpoLeyenda.classList.add('hidden');
+        btnLeyenda.textContent = '+';
+      }
+    }).observe(contCapas, { attributes: true, attributeFilter: ['class'] });
+    window.__plegarCapas = function () { controlCapas.collapse(); };
+
     console.log('[mapa] Capas cargadas:', Object.keys(overlaysOrdenado));
   });
 
@@ -566,6 +580,11 @@
     btn.addEventListener('click', function () {
       body.classList.toggle('hidden');
       btn.textContent = body.classList.contains('hidden') ? '+' : '−';
+      // Móvil: al abrir la leyenda se pliega la lista de capas
+      if (!body.classList.contains('hidden') && window.__plegarCapas &&
+          window.matchMedia('(max-width: 600px)').matches) {
+        window.__plegarCapas();
+      }
     });
   }
 
