@@ -5,6 +5,7 @@
  * Capas:
  *   AGUAS:           Ríos (OSM/ODbL), Embalses, Humedales
  *   PROTEGIDOS:      ZEC/LIC, ZEPA, Parque Nacional, Parques Regionales
+ *   VÍAS PECUARIAS:  Red completa (ejes RGVP-MITECO + superficie IDEM), Cañadas Reales (RGVP)
  *   ADMINISTRATIVO:  Comarcas Forestales, Límites Municipales
  *   EQUIPAMIENTOS:   Centros Ed. Ambiental, Centros Visitantes, Oficinas Comarcales
  */
@@ -60,7 +61,8 @@
   map.attributionControl.setPrefix(
     'Datos: <a href="https://idem.comunidad.madrid" target="_blank">IDEM Comunidad de Madrid</a> (CC BY 4.0), ' +
     '<a href="https://www.ign.es" target="_blank">IGN</a>, MITECO · ' +
-    'Ríos: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> (ODbL) · ' +
+    'Vías pecuarias y cañadas reales: RGVP (<a href="https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza/informacion-disponible/vias_pecuarias_descargas.html" target="_blank">MITECO</a>) · ' +
+    'Ríos, tramo urbano de la Galiana y algunos tramos de vías pecuarias: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> (ODbL) · ' +
     'Base: IGN'
   );
 
@@ -295,6 +297,93 @@
     })
   );
 
+  /* --- VÍAS PECUARIAS --- */
+
+  // Red completa de vías pecuarias: superficie legal (IDEM) debajo y ejes
+  // de la RGVP (MITECO) encima, con su tipo. Una sola capa en el control.
+  // Nombres de fuentes externas (OSM es editable por cualquiera): escapar.
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function popupViaPecuaria(feature, layer) {
+    var p = feature.properties || {};
+    layer.bindPopup(
+      '<strong>' + (esc(p.nombre) || '(sin nombre)') + '</strong>' +
+      '<div class="popup-tipo">' + (esc(p.tipo) || 'Vía pecuaria') + '</div>' +
+      '<div class="popup-detalle">' + esc(p.municipio) + '</div>' +
+      (p.fuente ? '<div class="popup-detalle"><em>Fuente: ' + esc(p.fuente) + '</em></div>' : '')
+    );
+  }
+  promesas.push(
+    Promise.all([
+      cargarGeoJSON('data/vias_pecuarias_superficie.geojson', {
+        style: P.viaPecuariaSuperficie(),
+        onEachFeature: popupViaPecuaria
+      }),
+      cargarGeoJSON('data/vias_pecuarias.geojson', {
+        style: function (feature) { return P.viaPecuaria(feature.properties.tipo); },
+        onEachFeature: popupViaPecuaria
+      })
+    ]).then(function (capas) {
+      var partes = capas.filter(Boolean);
+      if (!partes.length) return;
+      var grupo = L.layerGroup(partes);
+      // Las líneas siempre encima de la superficie (y clicables)
+      grupo.on('add', function () { if (capas[1]) capas[1].bringToFront(); });
+      overlayLayers['Vías Pecuarias'] = grupo;
+    })
+  );
+
+  // Estado de uso de la Galiana (información del ayuntamiento, diciembre 2026)
+  var ESTADO_CANADA = {
+    desuso: 'En desuso. Tramo urbano desafectado por la Ley 2/2011 de la Cañada Real Galiana.',
+    sin_uso: 'Vía pecuaria clasificada (en uso legal), pero sin tránsito ganadero actualmente.'
+  };
+
+  // Cañadas reales (RGVP-MITECO; tramo urbano de la Galiana, OSM) con su número rotulado
+  promesas.push(
+    fetch('data/canadas_reales.geojson')
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        var grupo = L.featureGroup();
+        L.geoJSON(data, {
+          style: function (feature) { return P.canadaReal(feature.properties.numero, feature.properties.estado); },
+          onEachFeature: function (feature, layer) {
+            var p = feature.properties || {};
+            layer.bindPopup(
+              '<strong>' + p.nombre + '</strong>' +
+              '<div class="popup-tipo">Cañada real n&ordm; ' + p.numero + '</div>' +
+              (ESTADO_CANADA[p.estado] ? '<div class="popup-detalle"><em>' + ESTADO_CANADA[p.estado] + '</em></div>' : '') +
+              '<div class="popup-detalle">Trazado: ' + (p.fuente || '') + '</div>'
+            );
+          }
+        }).addTo(grupo);
+        (data.features || []).forEach(function (f) {
+          var p = f.properties || {};
+          (p.etiquetas || []).forEach(function (ll) {
+            L.marker(ll, {
+              interactive: false,
+              icon: L.divIcon({
+                className: '',
+                html: '<div class="canada-num" style="color:' + P.COLORES_CANADA[p.numero] + ';">' + p.numero + '</div>',
+                iconSize: [18, 18],
+                iconAnchor: [9, 9]
+              })
+            }).addTo(grupo);
+          });
+        });
+        overlayLayers['Cañadas Reales'] = grupo;
+      })
+      .catch(function (err) {
+        console.error('[mapa] Error cargando cañadas reales:', err);
+      })
+  );
+
   /* --- ADMINISTRATIVO --- */
 
   // Zonas de Alto Riesgo de incendio forestal (INFOMA, Decreto 59/2017, Anexo 1, punto 3)
@@ -399,6 +488,8 @@
       'Parques Regionales',
       'Otros ENP de la CAM',
       'Reservas de la Biosfera',
+      'Vías Pecuarias',
+      'Cañadas Reales',
       'Comarcas Forestales',
       'Zonas de Alto Riesgo (ZAR)',
       'Límites Municipales',

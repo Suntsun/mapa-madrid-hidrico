@@ -1,6 +1,6 @@
 # Mapa Hídrico y Medioambiental — Comunidad de Madrid
 
-Mapa web interactivo construido con **Leaflet 1.9.4** (vendorizado en `vendor/leaflet/`) y datos estáticos GeoJSON. Muestra 13 capas temáticas activables de la Comunidad de Madrid: recursos hídricos, espacios naturales protegidos, división administrativa y equipamientos ambientales.
+Mapa web interactivo construido con **Leaflet 1.9.4** (vendorizado en `vendor/leaflet/`) y datos estáticos GeoJSON. Muestra 18 capas temáticas activables de la Comunidad de Madrid: recursos hídricos, espacios naturales protegidos, vías pecuarias, división administrativa y equipamientos ambientales.
 
 
  link — https://suntsun.github.io/mapa-madrid-hidrico/ 
@@ -8,3 +8,146 @@ Mapa web interactivo construido con **Leaflet 1.9.4** (vendorizado en `vendor/le
   link — https://suntsun.github.io/mapa-madrid-hidrico/ 
 
    link — https://suntsun.github.io/mapa-madrid-hidrico/ 
+
+---
+
+Cada carpeta explica qué muestra una capa y de dónde salen sus datos. Pulsa sobre el nombre para abrirla.
+
+<details>
+<summary><b>Avisos</b></summary>
+
+- **Cañada Real Galiana (diciembre de 2026).** Según el ayuntamiento, la cañada está en desuso. En el mapa se distinguen dos situaciones:
+  - Tramo urbano (Coslada, Madrid y Rivas-Vaciamadrid): **en desuso**. La Ley 2/2011 de la Cañada Real Galiana lo sacó de la red de vías pecuarias. Se dibuja con trazo discontinuo largo.
+  - Tramo sur (Getafe, Pinto y Torrejón de Velasco): sigue clasificado como vía pecuaria, es decir, **en uso legalmente, pero sin paso de ganado** hoy en día. Se dibuja con trazo discontinuo corto.
+- **Huecos en las cañadas.** Algunas cañadas se cortan en el mapa porque ninguna fuente oficial tiene ese tramo: la Segoviana bajo el embalse de Valmayor y en Moralzarzal (1,4 km), y la Galiana entre San Fernando de Henares y Coslada. No se ha inventado ningún trazado para unirlas.
+- **Ubicaciones aproximadas.** El Soto del Henares tiene un límite aproximado, calcado del plano del BOCM. Algunos equipamientos están situados a nivel de municipio; su ventana lo indica.
+
+</details>
+
+<details>
+<summary><b>Aguas</b></summary>
+
+**Ríos y arroyos**
+- Qué muestra: cauces principales (ríos) y secundarios (arroyos).
+- Fuente: OpenStreetMap, vía Overpass API (`waterway=river` y `waterway=stream`). Licencia ODbL.
+
+**Embalses**
+- Qué muestra: los 14 embalses de la Comunidad, con su nombre y superficie.
+- Fuente: IDEM, Comunidad de Madrid. Servicio WFS `Zonas:IDEM_MA_CEH_EMBALSES`.
+
+**Humedales**
+- Qué muestra: los 80 humedales catalogados.
+- Fuente: IDEM, Comunidad de Madrid. Servicio WFS `Zonas:IDEM_MA_CEH_HUMEDALES`.
+
+</details>
+
+<details>
+<summary><b>ZEC / LIC</b></summary>
+
+- Qué son: Zonas Especiales de Conservación (antes Lugares de Importancia Comunitaria). Forman parte de la Red Natura 2000 y protegen hábitats y especies según la Directiva Hábitats.
+- Qué muestra: las 7 ZEC de la Comunidad, entre ellas Cuenca del río Manzanares, Cuenca del río Lozoya y Sierra Norte o Vegas, Cuestas y Páramos del Sureste. Al pinchar se ve el nombre.
+- Fuente: IDEM, Comunidad de Madrid. Servicio WFS `LugaresProtegidos:IDEM_MA_RED_NATURA_LIC_ZEC`.
+
+</details>
+
+<details>
+<summary><b>ZEPA</b></summary>
+
+- Qué son: Zonas de Especial Protección para las Aves. Forman parte de la Red Natura 2000 y protegen las aves según la Directiva Aves.
+- Qué muestra: las 7 ZEPA de la Comunidad, entre ellas Monte de El Pardo, Alto Lozoya o Estepas Cerealistas de los ríos Jarama y Henares.
+- Fuente: IDEM, Comunidad de Madrid. Servicio WFS `LugaresProtegidos:IDEM_MA_RED_NATURA_ZEPA`.
+
+</details>
+
+<details>
+<summary><b>Parque Nacional y Parques Regionales</b></summary>
+
+**Parque Nacional de la Sierra de Guadarrama**
+- Qué muestra: el parque y su Zona Periférica de Protección, completos (parte de Madrid y parte de Castilla y León).
+- Fuente: IDEM (`LugaresProtegidos:IDEM_MA_PN_GUADARRAMA_CM`) para la parte madrileña e IDECyL, Junta de Castilla y León (PRUG del parque), para la parte castellano-leonesa.
+
+**Parques Regionales**
+- Qué muestra: Cuenca Alta del Manzanares, Curso Medio del Río Guadarrama y su Entorno, y Sureste, con sus zonas.
+- Fuente: IDEM, Comunidad de Madrid. Servicios WFS `IDEM_MA_PR_CA_MANZANARES`, `IDEM_MA_PR_GUADARRAMA` e `IDEM_MA_PR_SURESTE`.
+
+</details>
+
+<details>
+<summary><b>Otros espacios protegidos</b></summary>
+
+**Otros ENP de la Comunidad de Madrid**
+- Qué muestra: 6 espacios con su figura y su norma de declaración. Son el Refugio de Fauna de la Laguna de San Juan, la Reserva Natural Regajal-Mar de Ontígola, el Hayedo de Montejo, la Peña del Arcipreste de Hita, el Pinar de Abantos y la Herrería, y el Soto del Henares.
+- Fuente: IDEM, Comunidad de Madrid (`IDEM_MA_ENP`). El Soto del Henares (Decreto 169/2000) se ha calcado del plano del BOCM, porque no tiene capa oficial.
+
+**Reservas de la Biosfera**
+- Qué muestra: las 2 reservas de la Comunidad (Sierra del Rincón y Cuencas Altas de los ríos Manzanares, Lozoya y Guadarrama).
+- Fuente: IDEM, Comunidad de Madrid (`IDEM_MA_RESERVA_BIOS`).
+
+</details>
+
+<details>
+<summary><b>Vías pecuarias y cañadas reales</b></summary>
+
+**Vías Pecuarias**
+- Qué muestra: toda la red de vías pecuarias de la Comunidad en una sola capa, con dos partes:
+  - Las líneas de cada vía (2.435 tramos), con un grosor y un tono según el tipo: cañada, cordel, vereda, colada, descansadero o abrevadero, y otra vía.
+  - Debajo, la superficie de cada vía con su ancho legal (1.694 tramos), en un tono suave.
+- Al pinchar se ven el nombre, el tipo y el municipio.
+- Las líneas cubren también Madrid capital y Rivas-Vaciamadrid. La fuente de las líneas recoge menos recorrido que la de la superficie (unos 4.000 km frente a unos 8.600), así que en algunos tramos solo se ve la superficie.
+- Fuentes:
+  - Líneas: Red General de Vías Pecuarias (RGVP, edición 2024), Banco de Datos de la Naturaleza, MITECO. Se reutiliza citando la fuente, como permite el [aviso legal del MITECO](https://www.miteco.gob.es/es/atencion-al-ciudadano/aviso-legal.html) (Ley 37/2007 de reutilización de la información del sector público).
+  - Superficie: IDEM, Comunidad de Madrid (CC BY 4.0). Servicio WFS `Zonas:IDEM_MA_VIAS_PECUARIAS`.
+  - OpenStreetMap (ODbL): 11 tramos (unos 6 km) que faltan en la RGVP. Solo se incluyen si coinciden con la superficie oficial de la Comunidad. Los tramos que solo aparecen en OpenStreetMap se han descartado, porque pueden ser calles o caminos que solo conservan el nombre.
+
+**Cañadas Reales**
+- Qué muestra: las cuatro cañadas reales que cruzan la Comunidad, cada una con su color y su número, como en la figura de referencia del informe de De Andrés y Villalvilla (2017):
+  1. Leonesa Oriental y su ramal (de El Espinar a Villanueva de Perales).
+  2. Segoviana.
+  3. Galiana (ver avisos).
+  4. Soriana Oriental.
+- La Leonesa, la Galiana y la Soriana se prolongan unos 35 km por las provincias vecinas. El tronco de la Leonesa, que va por Ávila, llega por el norte hasta la altura de Villacastín, la misma a la que arranca el ramal en El Espinar.
+- Cada cañada sigue un solo recorrido, sin tramos repetidos, paralelos ni ramas.
+- Fuentes:
+  - Red General de Vías Pecuarias (RGVP, edición 2024), Banco de Datos de la Naturaleza, MITECO. Cada tramo de la Red Nacional lleva el código de la cañada a la que pertenece.
+  - IDEM, Comunidad de Madrid: los huecos cortos de la RGVP (menos de 3 km) se cierran siguiendo el eje central del polígono de la vía pecuaria. En dos sitios ese polígono lleva otro nombre: un descansadero sobre la cañada y el nombre local del tramo en Buitrago del Lozoya («Cañada Real de Velayos»).
+  - Entre Villacastín y Ávila, la RGVP rotula el tronco de la Leonesa como «Occidental», aunque tiene el mismo código de cañada y sigue la línea sin cortes.
+  - OpenStreetMap (ODbL): tramo urbano de la Galiana, desafectado y ausente de las fuentes oficiales.
+  - Consultas: *Las vías pecuarias de la Comunidad de Madrid necesarias para facilitar el tránsito ganadero de media y larga distancia* (De Andrés y Villalvilla, 2017) y guías «Descubre tus Cañadas» de la Comunidad de Madrid.
+- Cómo se genera: `scripts/vias_pecuarias.py`.
+
+</details>
+
+<details>
+<summary><b>Administrativo</b></summary>
+
+**Comarcas Forestales**
+- Qué muestra: las 17 comarcas forestales, con su número y nombre.
+- Fuente: IDEM, Comunidad de Madrid. Servicio WFS `Zonas:IDEM_MA_COMARCAS_FORESTALES`.
+
+**Zonas de Alto Riesgo (ZAR)**
+- Qué muestra: los 59 municipios declarados zona de alto riesgo de incendio forestal.
+- Fuente: Plan INFOMA, Decreto 59/2017, Anexo 1, punto 3. Los límites son los de los municipios del IDEM.
+
+**Límites Municipales**
+- Qué muestra: los términos municipales de la Comunidad.
+- Fuente: IDEM, Comunidad de Madrid. Servicio WFS `UnidadesAdministrativas:IDEM_CM_UNID_ADMIN`.
+
+</details>
+
+<details>
+<summary><b>Equipamientos</b></summary>
+
+- Qué muestra: Centros de Educación Ambiental, Centros de Visitantes y Oficinas Comarcales, con su dirección.
+- Fuente: listados oficiales de la web de la Comunidad de Madrid. Se han situado en el mapa con Nominatim (OpenStreetMap) y se han revisado a mano. Los que solo se pudieron situar a nivel de municipio llevan una nota en su ventana.
+
+</details>
+
+<details>
+<summary><b>Mapa base y reproducción de los datos</b></summary>
+
+- Mapas base: IGN Base (Instituto Geográfico Nacional), OpenStreetMap y Esri World Light Gray (versión «minimalista ocre»).
+- Para volver a descargar los datos:
+  - `bash scripts/descargar_datos.sh`: aguas, espacios protegidos, límites y equipamientos.
+  - `python3 scripts/vias_pecuarias.py`: vías pecuarias y cañadas reales. Necesita `shapely` y `pyproj`.
+
+</details>

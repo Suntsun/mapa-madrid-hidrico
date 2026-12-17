@@ -187,6 +187,57 @@
         weight: 1,
         fillOpacity: 0
       };
+    },
+
+    /** Vías pecuarias: ejes de la RGVP (MITECO), grosor y tono según el tipo */
+    ESTILOS_VIA_PECUARIA: {
+      'Cañada':                    { color: '#7a3e12', weight: 4 },
+      'Cordel':                    { color: '#a0522d', weight: 3 },
+      'Vereda':                    { color: '#c07a3a', weight: 2 },
+      'Colada':                    { color: '#d9a066', weight: 1.5 },
+      'Descansadero / abrevadero': { color: '#8a6d3b', weight: 2, dashArray: '2,4' },
+      'Otra vía':                  { color: '#999999', weight: 1.5, dashArray: '5,4' }
+    },
+    viaPecuaria: function (tipo) {
+      var e = this.ESTILOS_VIA_PECUARIA[tipo] || this.ESTILOS_VIA_PECUARIA['Otra vía'];
+      return { color: e.color, weight: e.weight, dashArray: e.dashArray || null,
+               opacity: 0.9, lineCap: 'round', lineJoin: 'round' };
+    },
+
+    /** Superficie legal de las vías pecuarias (IDEM, Comunidad de Madrid) */
+    viaPecuariaSuperficie: function () {
+      return {
+        color: '#8d5a2b',
+        weight: 0.5,
+        opacity: 0.5,
+        fillColor: '#a0522d',
+        fillOpacity: 0.25
+      };
+    },
+
+    /** Cañadas reales: un color por cañada, como la figura
+     *  "Unidades fisiográficas y cañadas reales de la Comunidad de Madrid"
+     *  (De Andrés y Villalvilla, 2017). Clave = número de la cañada. */
+    COLORES_CANADA: {
+      1: '#ec7a1c', // Leonesa Oriental (y su ramal)
+      2: '#1f2f8f', // Segoviana
+      3: '#8e2f6b', // Galiana
+      4: '#2aa7df'  // Soriana Oriental
+    },
+    canadaReal: function (numero, estado) {
+      // Galiana: tramo urbano en desuso -> discontinuo largo;
+      // tramo sur clasificado pero sin uso ganadero -> discontinuo corto.
+      var dash = estado === 'desuso' ? '10,8' : (estado === 'sin_uso' ? '3,7' : null);
+      return {
+        dashArray: dash,
+        color: this.COLORES_CANADA[numero] || '#555',
+        weight: 4,
+        opacity: 0.95,
+        fillColor: this.COLORES_CANADA[numero] || '#555',
+        fillOpacity: 0.9,
+        lineCap: 'round',
+        lineJoin: 'round'
+      };
     }
   };
 
