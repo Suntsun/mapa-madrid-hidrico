@@ -546,13 +546,27 @@
     var esMovil = window.matchMedia('(max-width: 600px)');
     var cuerpoLeyenda = document.getElementById('leyenda-body');
     var btnLeyenda = document.getElementById('btn-leyenda-toggle');
-    new MutationObserver(function () {
-      if (esMovil.matches && contCapas.classList.contains('leaflet-control-layers-expanded') &&
-          cuerpoLeyenda && !cuerpoLeyenda.classList.contains('hidden')) {
-        cuerpoLeyenda.classList.add('hidden');
-        btnLeyenda.textContent = '+';
+    // Escritorio: con la lista de capas abierta, la leyenda encoge para quedar
+    // justo debajo de ella; al cerrarla recupera su altura.
+    var leyenda = document.getElementById('leyenda');
+    function ajustarLeyenda() {
+      if (!cuerpoLeyenda) return;
+      var abierta = contCapas.classList.contains('leaflet-control-layers-expanded');
+      if (esMovil.matches) {
+        cuerpoLeyenda.style.maxHeight = '';
+        if (abierta && !cuerpoLeyenda.classList.contains('hidden')) {
+          cuerpoLeyenda.classList.add('hidden');
+          btnLeyenda.textContent = '+';
+        }
+        return;
       }
-    }).observe(contCapas, { attributes: true, attributeFilter: ['class'] });
+      if (!abierta) { cuerpoLeyenda.style.maxHeight = ''; return; }
+      var extra = leyenda.offsetHeight - cuerpoLeyenda.offsetHeight;   // cabecera y bordes
+      var libre = window.innerHeight - contCapas.getBoundingClientRect().bottom - 16 - 10 - extra;
+      cuerpoLeyenda.style.maxHeight = Math.max(60, libre) + 'px';
+    }
+    new MutationObserver(ajustarLeyenda).observe(contCapas, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', ajustarLeyenda);
     window.__plegarCapas = function () { controlCapas.collapse(); };
 
     console.log('[mapa] Capas cargadas:', Object.keys(overlaysOrdenado));

@@ -330,38 +330,28 @@ html, body {
   body.fuentes-abiertas #leyenda { display: none; }
 }
 
-/* ── Escritorio: leyenda a la izquierda, bajo el zoom, entera ─────────
-   La lista de capas queda a la derecha: no se tocan nunca, aunque estén
-   las dos abiertas. Dos columnas para que quepa sin barra; en pantallas
-   altas, una. Si aun así no cabe (ventanas muy bajas), hace scroll. */
+/* ── Escritorio: leyenda abajo a la derecha, lista larga hasta arriba ──
+   Crece hacia arriba hasta debajo del botón de capas; lo que no quepa se
+   recorre con la barra o la rueda. Si se abre la lista de capas, js/mapa.js
+   encoge la leyenda para que quede justo debajo, sin pisarla. */
 @media (min-width: 601px) {
   #leyenda {
-    top: 84px;          /* debajo de los botones de zoom */
-    bottom: auto;
-    left: 10px;
-    right: auto;
+    bottom: 10px;
+    top: auto;
+    right: 10px;
+    left: auto;
+    width: 250px;
     max-width: none;
-    width: 470px;
   }
   #leyenda-body {
-    column-count: 2;
-    column-gap: 18px;
-    max-height: calc(100vh - 170px);   /* deja libre el botón «i» de abajo */
-    max-height: calc(100dvh - 170px);
+    max-height: calc(100vh - 140px);
+    max-height: calc(100dvh - 140px);
   }
-  .leyenda-item { break-inside: avoid; }
-  .leyenda-seccion { break-after: avoid; break-inside: avoid; }
-  #leyenda-body > .leyenda-seccion:first-child { margin-top: 0; }
   .leaflet-control-layers-list {
-    max-height: calc(100vh - 80px);
-    max-height: calc(100dvh - 80px);
+    max-height: calc(50vh - 60px);
+    max-height: calc(50dvh - 60px);
   }
 }
-@media (min-width: 601px) and (min-height: 1000px) {
-  #leyenda { width: 250px; }
-  #leyenda-body { column-count: 1; }
-}
-
 
 /* ── Móvil: paneles grandes y legibles ──────────────────
    Leyenda abajo y lista de capas arriba pueden usar casi toda la pantalla:
