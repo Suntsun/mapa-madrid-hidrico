@@ -359,7 +359,6 @@
 
   // Estado de uso de la Galiana (información del ayuntamiento, diciembre 2026)
   var ESTADO_CANADA = {
-    desuso: 'En desuso. Tramo urbano desafectado por la Ley 2/2011 de la Cañada Real Galiana.',
     sin_uso: 'Vía pecuaria clasificada (en uso legal), pero sin tránsito ganadero actualmente.'
   };
 

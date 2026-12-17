@@ -15,8 +15,8 @@ Cada carpeta explica qué muestra una capa y de dónde salen sus datos. Pulsa so
 <details>
 <summary><b>Avisos</b></summary>
 
-- **Cañada Real Galiana (diciembre de 2026).** Según el ayuntamiento, la cañada está en desuso. En el mapa se distinguen dos situaciones:
-  - Tramo urbano (Coslada, Madrid y Rivas-Vaciamadrid): **en desuso**. La Ley 2/2011 de la Cañada Real Galiana lo sacó de la red de vías pecuarias. Se dibuja con trazo discontinuo largo.
+- **Cañada Real Galiana (diciembre de 2026).**
+  - Tramo urbano (Coslada, Madrid y Rivas-Vaciamadrid): sigue en uso en algunos tramos, así que se dibuja como el resto de la Galiana.
   - Tramo sur (Getafe, Pinto y Torrejón de Velasco): sigue clasificado como vía pecuaria, es decir, **en uso legalmente, pero sin paso de ganado** hoy en día. Se dibuja con trazo discontinuo corto.
 - **Huecos en las cañadas.** Algunas cañadas se cortan en el mapa porque ninguna fuente oficial tiene ese tramo: la Segoviana bajo el embalse de Valmayor y en Moralzarzal (1,4 km), y la Galiana entre San Fernando de Henares y Coslada. No se ha inventado ningún trazado para unirlas.
 - **Ubicaciones aproximadas.** El Soto del Henares tiene un límite aproximado, calcado del plano del BOCM. Algunos equipamientos están situados a nivel de municipio; su ventana lo indica.
@@ -110,7 +110,7 @@ Cada carpeta explica qué muestra una capa y de dónde salen sus datos. Pulsa so
   - Red General de Vías Pecuarias (RGVP, edición 2024), Banco de Datos de la Naturaleza, MITECO. Cada tramo de la Red Nacional lleva el código de la cañada a la que pertenece.
   - IDEM, Comunidad de Madrid: los huecos cortos de la RGVP (menos de 3 km) se cierran siguiendo el eje central del polígono de la vía pecuaria. En dos sitios ese polígono lleva otro nombre: un descansadero sobre la cañada y el nombre local del tramo en Buitrago del Lozoya («Cañada Real de Velayos»).
   - Entre Villacastín y Ávila, la RGVP rotula el tronco de la Leonesa como «Occidental», aunque tiene el mismo código de cañada y sigue la línea sin cortes.
-  - OpenStreetMap (ODbL): tramo urbano de la Galiana, desafectado y ausente de las fuentes oficiales.
+  - OpenStreetMap (ODbL): tramo urbano de la Galiana, ausente de las fuentes oficiales.
   - Consultas: *Las vías pecuarias de la Comunidad de Madrid necesarias para facilitar el tránsito ganadero de media y larga distancia* (De Andrés y Villalvilla, 2017) y guías «Descubre tus Cañadas» de la Comunidad de Madrid.
 - Cómo se genera: `scripts/vias_pecuarias.py`.
 

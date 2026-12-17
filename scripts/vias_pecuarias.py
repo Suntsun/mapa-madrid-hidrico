@@ -74,10 +74,9 @@ RAMAL_LAT_MAX = 40.80   # el ramal arranca en El Espinar; al norte son otras ví
 # Tramo urbano de la Galiana que falta en la RGVP (Ley 2/2011)
 OSM_GALIANA = 122619
 MUNIS_GALIANA_OSM = {'Coslada', 'Madrid', 'Rivas-Vaciamadrid', 'San Fernando de Henares'}
-# Estado de uso de la Galiana (información del ayuntamiento, 17-12-2026):
-# tramo urbano desafectado (Ley 2/2011) en desuso; tramo sur clasificado pero
-# sin tránsito ganadero.
-MUNIS_DESUSO = {'Coslada', 'Madrid', 'Rivas-Vaciamadrid'}
+# Estado de uso de la Galiana: el tramo urbano sigue en uso en algunos tramos
+# (corrección del mando, 18-12-2026) y se dibuja como el resto; el tramo sur
+# está clasificado pero sin tránsito ganadero.
 MUNIS_SIN_USO = {'Getafe', 'Pinto', 'Torrejón de Velasco'}
 # Polígonos IDEM (ancho real) de cada cañada: su eje central cierra los huecos
 # cortos de la RGVP. Los polígonos no se dibujan.
@@ -608,7 +607,6 @@ def canadas(munis, feats_idem):
             if rx.match(p.get('DS_NOMBRE') or '') and (muns is None or p.get('DS_MUNI') in muns):
                 relleno[num].append(make_valid(shape(f['geometry'])))
 
-    desuso = unary_union([g for n, g in munis if n in MUNIS_DESUSO]).buffer(0.002)
     sur = unary_union([g for n, g in munis if n in MUNIS_SIN_USO]).buffer(0.002)
 
     salida = []
@@ -630,9 +628,8 @@ def canadas(munis, feats_idem):
         fuente = 'RGVP (MITECO)' + (' y OpenStreetMap' if num == 3 else '')
         tramos_estado = [(geom, None)]
         if num == 3:   # estado de uso de la Galiana
-            tramos_estado = [(geom.difference(desuso).difference(sur), None),
-                             (geom.intersection(desuso), 'desuso'),
-                             (geom.difference(desuso).intersection(sur), 'sin_uso')]
+            tramos_estado = [(geom.difference(sur), None),
+                             (geom.intersection(sur), 'sin_uso')]
         for g, estado in tramos_estado:
             piezas = lineas_de(linemerge(g) if g.geom_type == 'MultiLineString' else g)
             if not piezas:

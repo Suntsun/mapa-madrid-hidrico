@@ -225,9 +225,8 @@
       4: '#2aa7df'  // Soriana Oriental
     },
     canadaReal: function (numero, estado) {
-      // Galiana: tramo urbano en desuso -> discontinuo largo;
-      // tramo sur clasificado pero sin uso ganadero -> discontinuo corto.
-      var dash = estado === 'desuso' ? '10,8' : (estado === 'sin_uso' ? '3,7' : null);
+      // Galiana: tramo sur clasificado pero sin uso ganadero -> discontinuo corto.
+      var dash = estado === 'sin_uso' ? '3,7' : null;
       return {
         dashArray: dash,
         color: this.COLORES_CANADA[numero] || '#555',
