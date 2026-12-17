@@ -18,7 +18,7 @@
     center: [40.45, -3.70],
     zoom: 9,
     zoomControl: true,
-    attributionControl: true
+    attributionControl: false
   });
 
   /* ── 2. CAPAS BASE ──────────────────────────────────── */
@@ -58,7 +58,28 @@
   baseLayers['Minimalista ocre'] = cartoOcre;
 
   /* ── 3. ATRIBUCIÓN GENERAL ──────────────────────────── */
-  map.attributionControl.setPrefix(
+  // Las licencias (OSM ODbL, IDEM CC BY 4.0) exigen citar las fuentes en el mapa.
+  // Se muestran plegadas tras un botón «i» abajo a la izquierda.
+  const atribucion = L.control.attribution({ position: 'bottomleft' });
+  const actualizarAtribucion = atribucion._update;
+  atribucion._update = function () {
+    actualizarAtribucion.call(this);
+    if (!this._container) return;
+    const abierta = !!this._abierta;
+    this._container.classList.add('fuentes');
+    this._container.classList.toggle('abierta', abierta);
+    this._container.innerHTML =
+      '<button type="button" class="fuentes-btn" title="Fuentes de los datos" aria-label="Fuentes de los datos" aria-expanded="' + abierta + '">i</button>' +
+      '<span class="fuentes-texto">' + this._container.innerHTML + '</span>';
+  };
+  atribucion.addTo(map);
+  atribucion._container.addEventListener('click', function (e) {
+    if (!e.target.closest('.fuentes-btn')) return;
+    atribucion._abierta = !atribucion._abierta;
+    document.body.classList.toggle('fuentes-abiertas', atribucion._abierta);
+    atribucion._update();
+  });
+  atribucion.setPrefix(
     'Datos: <a href="https://idem.comunidad.madrid" target="_blank">IDEM Comunidad de Madrid</a> (CC BY 4.0), ' +
     '<a href="https://www.ign.es" target="_blank">IGN</a>, MITECO · ' +
     'Vías pecuarias y cañadas reales: RGVP (<a href="https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza/informacion-disponible/vias_pecuarias_descargas.html" target="_blank">MITECO</a>) · ' +
