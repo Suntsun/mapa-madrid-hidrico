@@ -300,7 +300,7 @@ echo "[parques_regionales] Descargando 3 subcapas..."
 
 SUBCAPAS=(
   "IDEM_MA_PR_CA_MANZANARES:Parque Regional Cuenca Alta del Manzanares"
-  "IDEM_MA_PR_GUADARRAMA:Parque Regional de la Sierra de Guadarrama"
+  "IDEM_MA_PR_GUADARRAMA:Parque Regional del Curso Medio del Río Guadarrama y su Entorno"
   "IDEM_MA_PR_SURESTE:Parque Regional del Sureste"
 )
 
@@ -337,7 +337,7 @@ import json, os
 
 subcapas = [
     ('$TMP_DIR/raw_pr_IDEM_MA_PR_CA_MANZANARES.json', 'Parque Regional Cuenca Alta del Manzanares'),
-    ('$TMP_DIR/raw_pr_IDEM_MA_PR_GUADARRAMA.json', 'Parque Regional de la Sierra de Guadarrama'),
+    ('$TMP_DIR/raw_pr_IDEM_MA_PR_GUADARRAMA.json', 'Parque Regional del Curso Medio del Río Guadarrama y su Entorno'),
     ('$TMP_DIR/raw_pr_IDEM_MA_PR_SURESTE.json', 'Parque Regional del Sureste'),
 ]
 

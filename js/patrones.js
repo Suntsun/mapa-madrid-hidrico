@@ -77,7 +77,7 @@
     parqueRegional: function (nombreParque) {
       var paleta = {
         'Parque Regional Cuenca Alta del Manzanares': { fill: '#2e7d32', border: '#1b5e20' },
-        'Parque Regional de la Sierra de Guadarrama':  { fill: '#00695c', border: '#004d40' },
+        'Parque Regional del Curso Medio del Río Guadarrama y su Entorno':  { fill: '#00695c', border: '#004d40' },
         'Parque Regional del Sureste':                 { fill: '#558b2f', border: '#33691e' }
       };
       var col = paleta[nombreParque] || { fill: '#388e3c', border: '#1b5e20' };
