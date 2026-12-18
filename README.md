@@ -160,4 +160,6 @@ Cada carpeta explica qué muestra una capa y de dónde salen sus datos. Pulsa so
 
 ## Licencia
 
-El código se publica bajo licencia [MIT](LICENSE). Los datos conservan la licencia de cada fuente: IDEM de la Comunidad de Madrid (CC BY 4.0), OpenStreetMap (ODbL), MITECO (según su aviso legal) e IGN. Los ficheros de `data/` no están cubiertos por la licencia MIT. Los derivados de OpenStreetMap (ríos, arroyos, algunos tramos de vías pecuarias y el tramo urbano de la Cañada Real Galiana) se distribuyen bajo ODbL: © colaboradores de OpenStreetMap. Consulta cada capa más arriba para ver su fuente concreta.
+El código se publica bajo licencia [PolyForm Noncommercial 1.0.0](LICENSE): puedes verlo, usarlo y modificarlo gratis para fines no comerciales (uso personal, estudio, investigación, docencia, ONG y administraciones), pero no venderlo ni usarlo con fines comerciales. Para un uso comercial, escríbeme. Las versiones publicadas antes del 18 de diciembre de 2026 se distribuyeron bajo licencia MIT.
+
+Los datos conservan la licencia de cada fuente: IDEM de la Comunidad de Madrid (CC BY 4.0), OpenStreetMap (ODbL), MITECO (según su aviso legal) e IGN. Los ficheros de `data/` no están cubiertos por la licencia del código. Los derivados de OpenStreetMap (ríos, arroyos, algunos tramos de vías pecuarias y el tramo urbano de la Cañada Real Galiana) se distribuyen bajo ODbL: © colaboradores de OpenStreetMap. Consulta cada capa más arriba para ver su fuente concreta.
