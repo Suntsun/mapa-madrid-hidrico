@@ -328,22 +328,29 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function km(m) {
+    return m >= 1000 ? (m / 1000).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' km' : Math.round(m) + ' m';
+  }
   function popupViaPecuaria(feature, layer) {
     var p = feature.properties || {};
     layer.bindPopup(
       '<strong>' + (esc(p.nombre) || '(sin nombre)') + '</strong>' +
       '<div class="popup-tipo">' + (esc(p.tipo) || 'Vía pecuaria') + '</div>' +
       '<div class="popup-detalle">' + esc(p.municipio) + '</div>' +
+      (p.longitud_m ? '<div class="popup-detalle">Longitud: ' + km(p.longitud_m) + '</div>' : '') +
+      (p.anchura_m ? '<div class="popup-detalle">Anchura media: ~' + esc(p.anchura_m) + ' m</div>' : '') +
+      (p.estado ? '<div class="popup-detalle">Estado legal: ' + esc(p.estado) + '</div>' : '') +
+      (p.red_nacional ? '<div class="popup-detalle">Red Nacional de Vías Pecuarias: ' + esc(p.red_nacional) + '</div>' : '') +
       (p.fuente ? '<div class="popup-detalle"><em>Fuente: ' + esc(p.fuente) + '</em></div>' : '')
     );
   }
   promesas.push(
     Promise.all([
-      cargarGeoJSON('data/vias_pecuarias_superficie.geojson', {
+      cargarGeoJSON('data/vias_pecuarias_superficie.geojson?v=20261218b', {
         style: P.viaPecuariaSuperficie(),
         onEachFeature: popupViaPecuaria
       }),
-      cargarGeoJSON('data/vias_pecuarias.geojson', {
+      cargarGeoJSON('data/vias_pecuarias.geojson?v=20261218b', {
         style: function (feature) { return P.viaPecuaria(feature.properties.tipo); },
         onEachFeature: popupViaPecuaria
       })

@@ -147,6 +147,22 @@ def idem():
     return con_cache('idem_vp.json', lambda: descargar(WFS_VP))['features']
 
 
+# Anchura máxima legal (Ley 3/1995 y Ley 8/1998 de la Comunidad de Madrid):
+# cañada 75 m, cordel 37,5 m, vereda 20 m; la colada es más estrecha que la vereda.
+ANCHURA_MAX = {'Cañada': 75, 'Cordel': 37.5, 'Vereda': 21, 'Colada': 21}
+TIPOS_LINEALES = set(ANCHURA_MAX)
+
+
+def anchura(p):
+    """Anchura media aproximada = área / longitud (IDEM). Solo en vías
+    lineales: en descansaderos y abrevaderos no significa nada. Si supera el
+    máximo legal del tipo, el área y la longitud no casan: se omite."""
+    if p.get('DS_TIPO') not in TIPOS_LINEALES or not p.get('NM_LONG') or not p.get('NM_AREA'):
+        return None
+    a = p['NM_AREA'] / p['NM_LONG']
+    return round(a) if a <= ANCHURA_MAX[p['DS_TIPO']] else None
+
+
 def red_completa(feats):
     salida = []
     for f in feats:
@@ -158,13 +174,18 @@ def red_completa(feats):
                        'properties': {'nombre': p.get('DS_NOMBRE'),
                                       'tipo': nombre_propio(p.get('DS_TIPO') or '') or None,
                                       'municipio': nombre_propio(p.get('DS_MUNI') or '') or None,
-                                      'longitud_m': round(p['NM_LONG']) if p.get('NM_LONG') else None}})
+                                      'longitud_m': round(p['NM_LONG']) if p.get('NM_LONG') else None,
+                                      'anchura_m': anchura(p)}})
     print(f'  {len(salida)} tramos')
     return {'type': 'FeatureCollection', 'features': salida}
 
 
 TIPOS_VP = {'CA': 'Cañada', 'COR': 'Cordel', 'VE': 'Vereda', 'CO': 'Colada',
             'LA': 'Descansadero / abrevadero', 'OV': 'Otra vía'}
+# cd_est_vp y cd_rnvp de la RGVP (claves cotejadas con el shapefile RGVP2024,
+# que trae el texto: 2 Clasificada, 3 Deslindada, 4 Amojonada, 0 sin armonizar)
+ESTADOS_VP = {'2': 'Clasificada', '3': 'Deslindada', '4': 'Amojonada'}
+RNVP = {1: 'Sí', 2: 'En parte'}
 MINUSCULAS = {'De', 'Del', 'La', 'Las', 'Los', 'El', 'Y', 'A', 'O', 'En', 'Al'}
 
 
@@ -204,7 +225,10 @@ def red_rgvp():
         salida.append({'type': 'Feature', 'geometry': redondear(g),
                        'properties': {'nombre': nombre_propio(p.get('nb_via') or ''),
                                       'tipo': TIPOS_VP.get(p.get('cd_tipo_vp'), 'Otra vía'),
-                                      'municipio': muni, 'fuente': 'RGVP (MITECO)'}})
+                                      'municipio': muni, 'fuente': 'RGVP (MITECO)',
+                                      'estado': ESTADOS_VP.get(str(p.get('cd_est_vp'))),
+                                      'red_nacional': RNVP.get(int(p.get('cd_rnvp') or 0)),
+                                      'longitud_m': round(p['nm_long']) if p.get('nm_long') else None}})
     print(f'  RGVP: {len(salida)} vías pecuarias (líneas)')
     return {'type': 'FeatureCollection', 'features': salida}
 

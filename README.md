@@ -91,12 +91,13 @@ Cada carpeta explica qué muestra una capa y de dónde salen sus datos. Pulsa so
 - Qué muestra: toda la red de vías pecuarias de la Comunidad en una sola capa, con dos partes:
   - Las líneas de cada vía (2.435 tramos), con un grosor y un tono según el tipo: cañada, cordel, vereda, colada, descansadero o abrevadero, y otra vía.
   - Debajo, la superficie de cada vía con su ancho legal (1.694 tramos), en un tono suave.
-- Al pinchar se ven el nombre, el tipo y el municipio.
+- Al pinchar se ven el nombre, el tipo, el municipio y la longitud. En las líneas, además, el estado legal de la vía (clasificada, deslindada o amojonada) y si pertenece a la Red Nacional de Vías Pecuarias. En la superficie de cañadas, cordeles, veredas y coladas, la anchura media aproximada (área entre longitud); se omite cuando supera el máximo legal del tipo, porque entonces el área y la longitud de la fuente no casan.
 - Las líneas cubren también Madrid capital y Rivas-Vaciamadrid. La fuente de las líneas recoge menos recorrido que la de la superficie (unos 4.000 km frente a unos 8.600), así que en algunos tramos solo se ve la superficie.
 - Fuentes:
   - Líneas: Red General de Vías Pecuarias (RGVP, edición 2024), Banco de Datos de la Naturaleza, MITECO. Se reutiliza citando la fuente, como permite el [aviso legal del MITECO](https://www.miteco.gob.es/es/atencion-al-ciudadano/aviso-legal.html) (Ley 37/2007 de reutilización de la información del sector público).
   - Superficie: IDEM, Comunidad de Madrid (CC BY 4.0). Servicio WFS `Zonas:IDEM_MA_VIAS_PECUARIAS`.
   - OpenStreetMap (ODbL): 11 tramos (unos 6 km) que faltan en la RGVP. Solo se incluyen si coinciden con la superficie oficial de la Comunidad. Los tramos que solo aparecen en OpenStreetMap se han descartado, porque pueden ser calles o caminos que solo conservan el nombre.
+- Agradecimiento: a Antonio de la Nuez Latorre (MONOGRÁFICOS OPOSICIONES S.L.), por su asesoramiento.
 
 **Cañadas Reales**
 - Qué muestra: las cuatro cañadas reales que cruzan la Comunidad, cada una con su color y su número, como en la figura de referencia del informe de De Andrés y Villalvilla (2017):
