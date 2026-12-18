@@ -332,8 +332,9 @@ html, body {
 
 /* ── Escritorio: leyenda abajo a la derecha, lista larga hasta arriba ──
    Crece hacia arriba hasta debajo del botón de capas; lo que no quepa se
-   recorre con la barra o la rueda. Si se abre la lista de capas, js/mapa.js
-   encoge la leyenda para que quede justo debajo, sin pisarla. */
+   recorre con la barra o la rueda. La lista de capas (se abre pinchando el
+   icono) baja hasta donde empieza la leyenda; js/mapa.js solo encoge la
+   leyenda si a la lista no le quedaran 150 px. */
 @media (min-width: 601px) {
   #leyenda {
     bottom: 10px;
@@ -383,4 +384,33 @@ html, body {
   .leaflet-control-layers input[type="checkbox"],
   .leaflet-control-layers input[type="radio"] { width: 20px; height: 20px; vertical-align: middle; margin-right: 6px; }
   .leaflet-control-layers-expanded { padding: 8px 12px 8px 8px; }
+}
+
+/* ── Lista de capas: cabecera con botón «−» (se abre pinchando el icono) ── */
+.capas-header { display: none; }
+.leaflet-control-layers-expanded .capas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -6px -10px 6px -6px;
+  padding: 6px 8px 6px 10px;
+  background: #37474f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 5px 5px 0 0;
+}
+.capas-cerrar {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+@media (max-width: 600px) {
+  .leaflet-control-layers-expanded .capas-header { font-size: 18px; min-height: 44px; margin: -8px -12px 6px -8px; }
+  .capas-cerrar { font-size: 32px; width: 44px; height: 40px; line-height: 36px; padding: 0; }
 }

@@ -541,31 +541,68 @@
     L.DomEvent.disableClickPropagation(contCapas);
     L.DomEvent.disableScrollPropagation(contCapas);
 
+    // Abrir solo al pinchar el icono y cerrar solo con el botón «−»:
+    // fuera el despliegue al pasar el ratón y el cierre al pinchar el mapa.
+    L.DomEvent.off(contCapas, {
+      mouseenter: controlCapas._expandSafely,
+      mouseleave: controlCapas.collapse
+    }, controlCapas);
+    map.off('click', controlCapas.collapse, controlCapas);
+    var iconoCapas = contCapas.querySelector('.leaflet-control-layers-toggle');
+    L.DomEvent.on(iconoCapas, 'click', function (e) {
+      L.DomEvent.preventDefault(e);
+      controlCapas.expand();
+    });
+    var cabCapas = L.DomUtil.create('div', 'capas-header');
+    cabCapas.innerHTML = '<span>Capas</span>';
+    var btnCapas = L.DomUtil.create('button', 'capas-cerrar', cabCapas);
+    btnCapas.type = 'button';
+    btnCapas.title = 'Plegar la lista de capas';
+    btnCapas.textContent = '−';
+    L.DomEvent.on(btnCapas, 'click', function (e) {
+      L.DomEvent.stop(e);
+      controlCapas.collapse();
+      if (iconoCapas) iconoCapas.blur();
+    });
+    contCapas.insertBefore(cabCapas, contCapas.firstChild);
+
     // Móvil: la lista de capas y la leyenda no caben abiertas a la vez.
     // Al abrir una se cierra la otra.
     var esMovil = window.matchMedia('(max-width: 600px)');
     var cuerpoLeyenda = document.getElementById('leyenda-body');
     var btnLeyenda = document.getElementById('btn-leyenda-toggle');
-    // Escritorio: con la lista de capas abierta, la leyenda encoge para quedar
-    // justo debajo de ella; al cerrarla recupera su altura.
+    // Escritorio: la lista de capas abierta baja hasta donde empieza la
+    // leyenda (abierta o plegada). Solo si no le quedara sitio útil
+    // (MIN_LISTA) encoge la leyenda, para que nunca se pisen.
     var leyenda = document.getElementById('leyenda');
+    var listaCapas = contCapas.querySelector('.leaflet-control-layers-list');
+    var MIN_LISTA = 150, HUECO = 10;
     function ajustarLeyenda() {
-      if (!cuerpoLeyenda) return;
+      if (!cuerpoLeyenda || !listaCapas) return;
       var abierta = contCapas.classList.contains('leaflet-control-layers-expanded');
+      listaCapas.style.maxHeight = '';
+      cuerpoLeyenda.style.maxHeight = '';
       if (esMovil.matches) {
-        cuerpoLeyenda.style.maxHeight = '';
         if (abierta && !cuerpoLeyenda.classList.contains('hidden')) {
           cuerpoLeyenda.classList.add('hidden');
           btnLeyenda.textContent = '+';
         }
         return;
       }
-      if (!abierta) { cuerpoLeyenda.style.maxHeight = ''; return; }
-      var extra = leyenda.offsetHeight - cuerpoLeyenda.offsetHeight;   // cabecera y bordes
-      var libre = window.innerHeight - contCapas.getBoundingClientRect().bottom - 16 - 10 - extra;
-      cuerpoLeyenda.style.maxHeight = Math.max(60, libre) + 'px';
+      if (!abierta) return;
+      var topLista = listaCapas.getBoundingClientRect().top;
+      var pie = contCapas.getBoundingClientRect().bottom - listaCapas.getBoundingClientRect().bottom; // relleno y borde
+      var libre = leyenda.getBoundingClientRect().top - topLista - pie - HUECO;
+      if (libre < MIN_LISTA && !cuerpoLeyenda.classList.contains('hidden')) {
+        // La leyenda ocupa casi todo: encoge lo justo para dejar MIN_LISTA
+        var falta = MIN_LISTA - libre;
+        cuerpoLeyenda.style.maxHeight = Math.max(60, cuerpoLeyenda.offsetHeight - falta) + 'px';
+        libre = leyenda.getBoundingClientRect().top - topLista - pie - HUECO;
+      }
+      listaCapas.style.maxHeight = Math.max(60, libre) + 'px';
     }
     new MutationObserver(ajustarLeyenda).observe(contCapas, { attributes: true, attributeFilter: ['class'] });
+    if (cuerpoLeyenda) new MutationObserver(ajustarLeyenda).observe(cuerpoLeyenda, { attributes: true, attributeFilter: ['class'] });
     window.addEventListener('resize', ajustarLeyenda);
     window.__plegarCapas = function () { controlCapas.collapse(); };
 
